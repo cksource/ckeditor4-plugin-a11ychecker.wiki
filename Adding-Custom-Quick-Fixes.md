@@ -1,4 +1,4 @@
-
+Note: following instructions work starting with Accessibility Checker **1.1.1** version.
 
 Before reading this guide please make sure you read the ["Creating Custom Issue Types"](Creating-Custom-Issue-Types) guide.
 
