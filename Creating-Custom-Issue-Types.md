@@ -1,6 +1,4 @@
-# Creating Custom Issue Types
-
-Note following instructions work starting with Accessibility Checker 1.1.1 version.
+Note: following instructions work starting with Accessibility Checker 1.1.1 version.
 
 In order to hook into the process of issue gathering there are few things to be done:
 
