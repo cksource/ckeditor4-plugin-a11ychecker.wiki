@@ -9,8 +9,6 @@ In following guide whenever we refer to `editor` variable it's an instance of [`
 
 ## Complete Code Snippet
 
-@todo: this should simply be moved to a codepen, but I can't do it until it's actually hosted somewhere.
-
 Following guide is based on the following code:
 
 ```js
