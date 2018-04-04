@@ -1,15 +1,15 @@
-Note: following instructions work starting with Accessibility Checker **1.1.1** version.
+Note: The following instructions work starting with Accessibility Checker **1.1.1** version.
 
-In order to hook into the process of issue gathering there are few things to be done:
+In order to hook into the process of issue gathering there are a few things to be done:
 
 * Registering the issue type.
 * Hooking to the `process` event of `editor._.a11ychecker.engine`.
 
-In following guide whenever we refer to `editor` variable it's an instance of [`CKEDITOR.editor`](https://docs.ckeditor.com/#!/api/CKEDITOR.editor), and when referring to `a11ychecker` variable it's a `editor._.a11ychecker` member.
+In this guide whenever we refer to the `editor` variable, it is an instance of [`CKEDITOR.editor`](https://docs.ckeditor.com/#!/api/CKEDITOR.editor), and when referring to the `a11ychecker` variable, it is a `editor._.a11ychecker` member.
 
 ## Complete Code Snippet
 
-Following guide is based on the following code:
+This guide is based on the following code:
 
 ```js
 var config = {
@@ -18,7 +18,7 @@ var config = {
 			var editor = this,
 				a11ychecker = editor._.a11ychecker;
 
-			// Depending on whether it's a dev version or not AC might not yet be available (#246).
+			// Depending on whether it is a dev version or not Accessibility Checker might not be available yet (#246).
 			if ( a11ychecker.exec ) {
 				a11yCheckerReady( editor )
 			} else {
@@ -27,12 +27,12 @@ var config = {
 				} );
 			}
 
-			// This function simply registers meta data of our custom Issues.
+			// This function simply registers the meta data of the custom Issues.
 			function registerCustomIssueTypes( a11ychecker ) {
 				a11ychecker.engine.issueDetails.preferHttpsLinks = {
 					title: 'Prefer HTTPS links',
 					descr: 'It\'s year ' + ( new Date() ).getFullYear() + ' already - our website uses HTTPS. ' +
-						'You should use safe protocol whenever possible.'
+						'You should use a safe protocol whenever possible.'
 				};
 
 				a11ychecker.engine.issueDetails.avoidStrongs = {
@@ -85,7 +85,7 @@ CKEDITOR.replace( 'editor1', config );
 
 ## Registering Issue Type
 
-Accessibility Checker is designed in a way that issue details (such as title, description and other meta data) are centralized in Accessibility Checker checking engine, and not duplicated for each accessibility issue that occurred.
+Accessibility Checker is designed in the way that issue details (such as title, description and other meta data) are centralized in the Accessibility Checker checking engine, and not duplicated for each accessibility issue that occurred.
 
 Issue details should be registered in `a11ychecker.engine.issueDetails` which acts as a dictionary. An example assignment would look like the following:
 
@@ -96,16 +96,16 @@ a11ychecker.engine.issueDetails.avoidStrongs = {
 }
 ```
 
-Above code adds a `avoidStrongs` issue type (it's an id that should be used later).
+The code above adds an `avoidStrongs` issue type (it is an ID that should be used later).
 
 ## Hooking to the `process` Event
 
-The `process` event is fired as Accessibility Checker engine starts gathering the issues. It features two important data members:
+The `process` event is fired as the Accessibility Checker engine starts gathering the issues. It features two important data members:
 
-* `evt.data.contentElement` - that's an element with the editor output. This is where you want to search for your content issues. For more information see `evt.data.contentElement` section below.
-* `evt.data.issues` - this is a list of issues that will be later displayed to the end user. You want to add your issues to that particular list.
+* `evt.data.contentElement` &ndash; This is an element with the editor output. This is where you want to search for your content issues. For more information see the `evt.data.contentElement` section below.
+* `evt.data.issues` &ndash; This is a list of issues that will be later displayed to the end user. You want to add your issues to that particular list.
 
-Look at the example below, it finds a single `strong` element. If present it will simply add one issue (id `avoidStrongs`), anchored to that particular `strong` element.
+Look at the example below, it finds a single `<strong>` element. If present, it will simply add one issue (ID of `avoidStrongs`), anchored to that particular `<strong>` element.
 
 ```js
 a11ychecker.engine.on( 'process', function( evt ) {
@@ -123,10 +123,10 @@ a11ychecker.engine.on( 'process', function( evt ) {
 
 ### `data.contentElement`
 
-This is the place (DOM element) where you should look for the content quality issues. This is the place that contains the _output_ of your current CKEditor 4 content.
+This is the place (a DOM element) where you should look for the content quality issues. This is the place that contains the _output_ of your current CKEditor 4 content.
 
 > Why do we use this "proxy" rather than working directly on editable?
 
-CKEditor 4 often stores elements that are transformed into something different from what you see in editable (widgets, fakeobjects). For that reason the best solution is to check a real output HTML to search for accessibility issues.
+CKEditor 4 often stores elements that are transformed into something different from what you see in the editable (widgets, fake objects). For that reason the best solution is to check the real output HTML to search for accessibility issues.
 
 Accessibility Checker will automatically mark these issues in the editor editable.
