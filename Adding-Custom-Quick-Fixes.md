@@ -1,13 +1,13 @@
-Note: following instructions work starting with Accessibility Checker **1.1.1** version.
+Note: The following instructions work starting with Accessibility Checker **1.1.1** version.
 
 Before reading this guide please make sure you read the ["Creating Custom Issue Types"](Creating-Custom-Issue-Types) guide.
 
 To register a custom Quick Fix you need to:
 
-* Register Quick Fix type (class) - this defines the Quick Fix logic.
-* Bind Quick Fix with Issue ids - so that Accessibility Checker knows that given Quick Fix applies to a particular issue type.
+* Register the Quick Fix type (class) - this defines the Quick Fix logic.
+* Bind the Quick Fix with Issue IDs - so that Accessibility Checker knows that a given Quick Fix applies to a particular issue type.
 
-Quick Fixes are stored as JavaScript types in a static `CKEDITOR.plugins.a11ychecker.quickFixes` namespace. New Quick Fix type must extend base `QuickFix` (or inheriting) type.
+Quick Fixes are stored as JavaScript types in the static `CKEDITOR.plugins.a11ychecker.quickFixes` namespace. New Quick Fix type must extend base `QuickFix` (or inheriting) type.
 
 ## Sample Code
 
