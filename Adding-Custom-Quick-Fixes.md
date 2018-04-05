@@ -7,11 +7,11 @@ To register a custom Quick Fix you need to:
 * Register the Quick Fix type (class) - this defines the Quick Fix logic.
 * Bind the Quick Fix with Issue IDs - so that Accessibility Checker knows that a given Quick Fix applies to a particular issue type.
 
-Quick Fixes are stored as JavaScript types in the static `CKEDITOR.plugins.a11ychecker.quickFixes` namespace. New Quick Fix type must extend base `QuickFix` (or inheriting) type.
+Quick Fixes are stored as JavaScript types in the static `CKEDITOR.plugins.a11ychecker.quickFixes` namespace. A new Quick Fix type must extend the base `QuickFix` (or inheriting) type.
 
 ## Sample Code
 
-Below is a code that adds a simple issue for each `strong` element. It suggest changing it into an `em` element.
+The code below adds a simple issue for each `<strong>` element. It suggests changing it into an `<em>` element.
 
 The Quick Fix does the transformation for the user.
 
@@ -27,7 +27,7 @@ var config = {
 			var editor = this,
 				a11ychecker = editor._.a11ychecker;
 
-			// Depending on whether it's a dev version or not AC might not yet be available (#246).
+			// Depending on whether it is a dev version or not, AC might not be available yet (#246).
 			if ( a11ychecker.exec ) {
 				a11yCheckerReady( editor )
 			} else {
@@ -45,7 +45,7 @@ var config = {
 					name: 'ElementReplace',
 					callback: function( ElementReplace ) {
 						/**
-						 * Replaces `strong` elements with `em`.
+						 * Replaces `<strong>` elements with `<em>`.
 						 *
 						 * @member CKEDITOR.plugins.a11ychecker.ElementReplace
 						 * @class StrongReplace
@@ -60,7 +60,7 @@ var config = {
 						StrongReplace.prototype.constructor = StrongReplace;
 
 						/**
-						 * Returns the name of the tag that issue.element should be converted to.
+						 * Returns the name of the tag that `issue.element` should be converted to.
 						 *
 						 * @member CKEDITOR.plugins.a11ychecker.ElementReplace.StrongReplace
 						 * @param {Object} formAttributes Form attributes from {@link #fix}.
